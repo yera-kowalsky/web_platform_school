@@ -1,0 +1,23 @@
+{
+  "name": "spectrum-platform-backend",
+  "version": "1.0.0",
+  "description": "Microservices backend for Spectrum Platform",
+  "private": true,
+  "workspaces": [
+    "services/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace=api-gateway\" \"npm run dev --workspace=auth-service\" \"npm run dev --workspace=user-service\" \"npm run dev --workspace=request-service\" \"npm run dev --workspace=approval-service\" \"npm run dev --workspace=notification-service\" \"npm run dev --workspace=analytics-service\"",
+    "build": "npm run build --workspaces",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "typescript": "^5.3.3"
+  }
+}
+
